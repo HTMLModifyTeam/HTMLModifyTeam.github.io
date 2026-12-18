@@ -47,6 +47,22 @@ h1 span { color: #d5ff49; }
 .tab[aria-selected="true"] { background: var(--fg); color: var(--bg); }
 .tab:hover:not([aria-selected="true"]), .tab:focus-visible { background: #d5ff49; color: #171717; outline: none; }
 
+.maker-credit {
+  text-align: right;
+  margin: .8rem 1rem 0; color: var(--fg); font-size: clamp(.68rem, 1.5vw, .82rem);
+  font-weight: 700; letter-spacing: .025em; white-space: nowrap;
+}
+.burning {
+  color: #ffb22e;
+  text-shadow: 0 0 4px #ffb22e, 0 -3px 8px #ff5a16, 0 -7px 15px #e51d08;
+  animation: flame-flicker .22s infinite alternate;
+}
+@keyframes flame-flicker {
+  from { color: #ffd45a; text-shadow: 0 0 3px #fff2a0, 0 -4px 8px #ff6b16, 0 -8px 15px #e51d08; }
+  to { color: #ff7a19; text-shadow: 0 0 5px #ffb72e, 0 -5px 11px #ff3c0b, 0 -10px 18px #b80b05; }
+}
+@media (prefers-reduced-motion: reduce) { .burning { animation: none; } }
+
 .credits[hidden] { display: none; }
 .credits {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
