@@ -60,6 +60,47 @@ h1 span {
   display: none;
 }
 
+/* Section header: v ----- Name ----- */
+.section-toggle {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.section-toggle[hidden] {
+  display: none;
+}
+
+.section-toggle::before {
+  content: "v";
+  width: 1ch;
+}
+
+.section-toggle[aria-expanded="false"]::before {
+  content: ">";
+}
+
+.section-toggle span, .section-toggle::after {
+  flex: 1;
+  border-top: 2px solid var(--fg);
+}
+
+.section-toggle::after {
+  content: "";
+}
+
+.section-toggle:focus-visible {
+  outline: 3px solid #d5ff49;
+}
+
 .repo, .empty {
   display: flex;
   flex-direction: column;

@@ -12,32 +12,39 @@
   <body>
     <main class="stage">
       <nav class="tabs" role="tablist" aria-label="Categories">
-        <button class="tab" role="tab" data-tab="phone" aria-selected="true">Phone</button>
-        <button class="tab" role="tab" data-tab="games" aria-selected="false">Games</button>
+        <button class="tab" role="tab" data-tab="games" aria-selected="true">Games</button>
         <button class="tab" role="tab" data-tab="animations" aria-selected="false">Animations</button>
+        <button class="tab" role="tab" data-tab="misc" aria-selected="false">Misc</button>
         <button class="tab" role="tab" data-tab="credits" aria-selected="false">Credits</button>
       </nav>
       <h1>Welcome<span>.</span></h1>
       <div class="grid">
-        <a class="repo" data-group="phone" href="Youngmin">강민재 학생</a>
-        <a class="repo" data-group="phone" href="ganadimin">강민재</a>
-        <a class="repo" data-group="phone" href="chajuhann">차주한</a>
-        <a class="repo" data-group="games" href="norinori">Happy in 100s</a>
-        <a class="repo" data-group="games" href="Recline">Recline</a>
-        <a class="repo" data-group="games" href="osunayo">Read the Room</a>
-        <a class="repo" data-group="games" href="school-test">School Test</a>
-        <a class="repo" data-group="games" href="google-snake-hacked">Google Snake</a>
-        <a class="repo" data-group="games" href="NOHUMAN">NO HUMAN ALLOWED</a>
-        <a class="repo" data-group="games" href="Original_Games/this_is_sparta">This is Sparta</a>
-        <a class="repo" data-group="games" href="friendhazard">친구하자드</a>
-        <a class="repo" data-group="games" href="pigeon">비둘기</a>
-        <a class="repo" data-group="games" href="trumpet">트럼펫</a>
-        <a class="repo" data-group="games" href="Protest">게관위 앞 시위</a>
-        <a class="repo" data-group="games" href="egotrip">인정욕구</a>
-        <a class="repo" data-group="games" href="self-esteem-meter">에스팀랩</a>
-        <a class="repo" data-group="animations" href="Original_Games/Animations/BND">BND</a>
-        <a class="repo" data-group="animations" href="Original_Games/Animations/BND2">BND2</a>
-        <a class="repo" data-group="animations" href="Original_Games/Animations/Factory">Claude's Vibecoded Factory</a>
+        <button class="section-toggle" type="button" data-group="games" data-section="Zounoashi" aria-expanded="false"><span aria-hidden="true"></span>Zounoashi</button>
+        <a class="repo" data-group="games" data-section="Zounoashi" href="norinori">Happy in 100s</a>
+        <a class="repo" data-group="games" data-section="Zounoashi" href="Recline">Recline</a>
+        <button class="section-toggle" type="button" data-group="games" data-section="Others" aria-expanded="false"><span aria-hidden="true"></span>Others</button>
+        <a class="repo" data-group="games" data-section="Others" href="osunayo">Read the Room</a>
+        <a class="repo" data-group="games" data-section="Others" href="school-test">School Test</a>
+        <a class="repo" data-group="games" data-section="Others" href="google-snake-hacked">Google Snake</a>
+        <a class="repo" data-group="games" data-section="Others" href="NOHUMAN">NO HUMAN ALLOWED</a>
+        <a class="repo" data-group="games" data-section="Others" href="Original_Games/this_is_sparta">This is Sparta</a>
+        <button class="section-toggle" type="button" data-group="games" data-section="Heomgyu" aria-expanded="false"><span aria-hidden="true"></span>Heomgyu</button>
+        <a class="repo" data-group="games" data-section="Heomgyu" href="friendhazard">친구하자드</a>
+        <a class="repo" data-group="games" data-section="Heomgyu" href="pigeon">비둘기</a>
+        <a class="repo" data-group="games" data-section="Heomgyu" href="trumpet">트럼펫</a>
+        <a class="repo" data-group="games" data-section="Heomgyu" href="Protest">게관위 앞 시위</a>
+        <a class="repo" data-group="games" data-section="Heomgyu" href="egotrip">인정욕구</a>
+        <a class="repo" data-group="games" data-section="Heomgyu" href="self-esteem-meter">에스팀랩</a>
+        <button class="section-toggle" type="button" data-group="animations" data-section="oganim" aria-expanded="false"><span aria-hidden="true"></span>Original Animation</button>
+        <a class="repo" data-group="animations" data-section="oganim" href="Original_Games/Animations/BND">BND</a>
+        <a class="repo" data-group="animations" data-section="oganim" href="Original_Games/Animations/BND2">BND2</a>
+        <a class="repo" data-group="animations" data-section="oganim" href="Original_Games/Animations/Factory">Claude's Vibecoded Factory</a>
+        <button class="section-toggle" type="button" data-group="misc" data-section="phone" aria-expanded="false"><span aria-hidden="true"></span>Phone</button>
+        <a class="repo" data-group="misc" data-section="phone" href="Youngmin">강민재 학생</a>
+        <a class="repo" data-group="misc" data-section="phone" href="ganadimin">강민재</a>
+        <a class="repo" data-group="misc" data-section="phone" href="chajuhann">차주한</a>
+        <button class="section-toggle" type="button" data-group="misc" data-section="other" aria-expanded="true"><span aria-hidden="true"></span>Others</button>
+        <a class="repo" data-group="misc" data-section="other" href="archive">Archive</a>
       </div>
       <section class="credits" aria-label="Credits" hidden>
         <div class="credit-row"><span>강민재 학생, 강민재, 차주한</span><a href="https://github.com/myjust1t1a" target="_blank" rel="noopener">@myjust1t1a</a></div>

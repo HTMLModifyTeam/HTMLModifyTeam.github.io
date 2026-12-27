@@ -4,6 +4,7 @@ const title = document.querySelector('h1');
 const credits = document.querySelector('.credits');
 const grid = document.querySelector('.grid');
 const repos = [...document.querySelectorAll('.repo')];
+const toggles = [...document.querySelectorAll('.section-toggle')];
 
 // ---------- Thumbnails ----------
 // img/<링크의 마지막 이름>.png (또는 .jpg, .webp)
@@ -76,18 +77,38 @@ emptySlot.setAttribute('aria-hidden', 'true');
 emptySlot.textContent = '+';
 grid.append(emptySlot);
 
-// ---------- Tabs ----------
+// ---------- Tabs & sections ----------
+let currentTab = 'games';
+
+// Show what belongs to the current tab, minus closed sections
+function render() {
+  const closed = new Set(toggles.filter((button) => button.getAttribute('aria-expanded') === 'false').map((button) => button.dataset.section));
+  toggles.forEach((button) => { button.hidden = button.dataset.group !== currentTab; });
+  repos.forEach((repo) => {
+    repo.hidden = repo.dataset.group !== currentTab || closed.has(repo.dataset.section);
+  });
+}
+
 function setTab(name) {
+  currentTab = name;
   const showingCredits = name === 'credits';
   tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
   title.hidden = showingCredits;
   credits.hidden = !showingCredits;
   grid.hidden = showingCredits;
-  repos.forEach((repo) => { repo.hidden = repo.dataset.group !== name; });
+  render();
 }
+
+toggles.forEach((button) => {
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    render();
+  });
+});
 
 // ---------- Init ----------
 tabs.forEach((tab) => tab.addEventListener('click', () => setTab(tab.dataset.tab)));
 repos.forEach(addThumbnail);
 randomizeColors();
-setTab('phone');
+setTab(currentTab);
