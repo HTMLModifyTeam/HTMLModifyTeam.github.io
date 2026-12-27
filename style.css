@@ -288,3 +288,19 @@ h1 span {
     padding: .65rem .75rem;
   }
 }
+
+/* Yellow and black hazard stripes */
+.repo[data-status="under-construction"] {
+  border: 8px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #ffcc00 0 10px, #171717 10px 20px) 8;
+}
+
+.repo[data-status="under-construction"]:hover {
+  transform: none;
+  outline: none;
+}
+
+.repo[data-status="under-construction"] .thumb span {
+  font-size: 2.5rem;
+  opacity: 1;
+}
