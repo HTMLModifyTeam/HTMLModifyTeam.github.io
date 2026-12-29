@@ -304,3 +304,57 @@ h1 span {
   font-size: 2.5rem;
   opacity: 1;
 }
+
+/* Warning dialog */
+.warning-dialog {
+  width: min(420px, calc(100% - 2rem));
+  padding: 1.25rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 8px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #ffcc00 0 10px, #171717 10px 20px) 8;
+}
+
+.warning-dialog::backdrop {
+  background: rgb(0 0 0 / .65);
+}
+
+.warning-dialog h2 {
+  margin: 0;
+}
+
+.warning-dialog p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+.actions > * {
+  font: inherit;
+  font-weight: 800;
+  padding: .4rem 1.1rem;
+  border: 2px solid var(--fg);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.actions .cancel {
+  color: var(--fg);
+  background: transparent;
+}
+
+.actions .proceed {
+  color: var(--bg);
+  background: var(--fg);
+}
+
+.actions > *:focus-visible {
+  outline: 3px solid #d5ff49;
+  outline-offset: 2px;
+}

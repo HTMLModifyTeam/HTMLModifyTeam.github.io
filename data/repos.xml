@@ -4,6 +4,11 @@
   <section group="탭 이름" id="섹션 id" title="화면에 보이는 제목" open="true(처음부터 펼침, 생략 가능)">
     <repo href="링크">이름</repo>   공사 중이면 status="under-construction" 추가
   </section>
+  경고창을 띄우려면 <repo> 안에 <warning>설명</warning> 추가
+    <repo href="my-game">
+      내 게임
+      <warning>깜빡이는 화면이 나옵니다.</warning>
+    </repo>
   & 는 &amp;, < 는 &lt; 로 적어야 합니다.
 -->
 <repos>
@@ -21,7 +26,12 @@
   </section>
 
   <section group="games" id="Heomgyu" title="Heomgyu">
-    <repo href="friendhazard">친구하자드</repo>
+    <repo href="friendhazard"> 친구하자드
+    <warning>
+      경고: 이 게임에는 폭력적인 내용과 유혈 장면이 포함되어 있습니다.
+      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+    </warning>
+    </repo>
     <repo href="pigeon">비둘기</repo>
     <repo href="trumpet">트럼펫</repo>
     <repo href="Protest">게관위 앞 시위</repo>
@@ -36,9 +46,24 @@
   </section>
 
   <section group="misc" id="phone" title="Phone">
-    <repo href="Youngmin">강민재 학생</repo>
-    <repo href="ganadimin">강민재</repo>
-    <repo href="chajuhann">차주한</repo>
+    <repo href="Youngmin"> 강민재 학생
+    <warning>
+      경고: 이 게임에는 욕설이 포함되어 있습니다.
+      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+    </warning>
+    </repo>
+    <repo href="ganadimin"> 강민재
+    <warning>
+      경고: 이 게임에는 욕설이 포함되어 있습니다.
+      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+    </warning>
+    </repo>
+    <repo href="chajuhann"> 차주한
+    <warning>
+      경고: 이 게임에는 욕설이 포함되어 있습니다.
+      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+    </warning>
+    </repo>
   </section>
 
   <section group="misc" id="other" title="Others" open="true">

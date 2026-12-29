@@ -29,7 +29,10 @@ function createRepo(item, section) {
   const status = item.getAttribute('status');
   if (status) link.dataset.status = status;
   link.setAttribute('href', item.getAttribute('href'));
-  link.textContent = item.textContent.trim();
+  // 이름은 <repo> 바로 안의 글자만 사용합니다 (<warning> 내용은 제외).
+  link.textContent = [...item.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE || node.nodeType === Node.CDATA_SECTION_NODE).map((node) => node.textContent).join('').trim();
+  const warning = item.querySelector('warning');
+  if (warning) link.dataset.warning = warning.textContent.trim();
   return link;
 }
 
@@ -170,6 +173,26 @@ grid.addEventListener('click', (event) => {
   button.setAttribute('aria-expanded', String(!open));
   render();
 });
+
+// ---------- Warning dialog ----------
+const dialog = document.querySelector('.warning-dialog');
+const proceed = dialog.querySelector('.proceed');
+
+function confirmWarning(event) {
+  const link = event.target.closest('.repo[data-warning]');
+  // 오른쪽 클릭은 그대로 둡니다.
+  if (!link || event.button === 2) return;
+  event.preventDefault();
+  dialog.querySelector('p').textContent = link.dataset.warning;
+  proceed.href = link.getAttribute('href');
+  dialog.showModal();
+}
+
+grid.addEventListener('click', confirmWarning);
+grid.addEventListener('auxclick', confirmWarning); // 휠 클릭
+dialog.querySelector('.cancel').addEventListener('click', () => dialog.close());
+// 닫아 두어야 뒤로 가기 했을 때 창이 남지 않습니다.
+proceed.addEventListener('click', () => dialog.close());
 
 // ---------- Init ----------
 tabs.forEach((tab) => tab.addEventListener('click', () => setTab(tab.dataset.tab)));

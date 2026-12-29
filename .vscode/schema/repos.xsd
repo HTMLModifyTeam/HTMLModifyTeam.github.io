@@ -39,20 +39,28 @@
     </xs:attribute>
   </xs:complexType>
 
-  <xs:complexType name="repo">
-    <xs:simpleContent>
-      <xs:extension base="nonEmpty">
-        <xs:attribute name="href" type="nonEmpty" use="required"/>
-        <xs:attribute name="status">
-          <xs:simpleType>
-            <xs:restriction base="xs:string">
-              <xs:enumeration value="under-construction"/>
-            </xs:restriction>
-          </xs:simpleType>
-        </xs:attribute>
-      </xs:extension>
-    </xs:simpleContent>
+  <xs:complexType name="repo" mixed="true">
+    <xs:sequence>
+      <xs:element name="warning" type="nonEmptyText" minOccurs="0">
+        <xs:annotation><xs:documentation>들어가기 전에 보여줄 경고 설명</xs:documentation></xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="href" type="nonEmpty" use="required"/>
+    <xs:attribute name="status">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="under-construction"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
   </xs:complexType>
+
+  <!-- 여러 줄을 허용하면서 빈 설명은 막습니다. -->
+  <xs:simpleType name="nonEmptyText">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[\s\S]*\S[\s\S]*"/>
+    </xs:restriction>
+  </xs:simpleType>
 
   <xs:simpleType name="nonEmpty">
     <xs:restriction base="xs:string">
