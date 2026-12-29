@@ -358,3 +358,32 @@ h1 span {
   outline: 3px solid #d5ff49;
   outline-offset: 2px;
 }
+
+/* Age rating badge */
+.rating {
+  position: absolute;
+  top: .35rem;
+  right: .35rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  font-size: .8rem;
+  color: #ffffff;
+  background: #1b7f3b; /* all */
+}
+
+.rating[data-rating="12"], .rating[data-rating="13"] {
+  background: #1565c0;
+}
+
+.rating[data-rating="15"] {
+  color: #171717;
+  background: #ffb300;
+}
+
+.rating[data-rating="19"] {
+  background: #c62828;
+}

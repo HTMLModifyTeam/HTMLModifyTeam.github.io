@@ -28,6 +28,8 @@ function createRepo(item, section) {
   link.dataset.section = section.id;
   const status = item.getAttribute('status');
   if (status) link.dataset.status = status;
+  const rating = item.getAttribute('rating');
+  if (rating) link.dataset.rating = rating;
   link.setAttribute('href', item.getAttribute('href'));
   // 이름은 <repo> 바로 안의 글자만 사용합니다 (<warning> 내용은 제외).
   link.textContent = [...item.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE || node.nodeType === Node.CDATA_SECTION_NODE).map((node) => node.textContent).join('').trim();
@@ -99,6 +101,16 @@ function addThumbnail(repo) {
   };
   img.src = `img/${name}.${EXTENSIONS[i]}`;
   thumb.append(fallback, img);
+  const { rating } = repo.dataset;
+  if (rating) {
+    // span은 .thumb span 스타일이 적용되므로 b를 사용합니다.
+    const badge = document.createElement('b');
+    badge.className = 'rating';
+    badge.dataset.rating = rating;
+    badge.textContent = rating === 'all' ? '전체' : rating;
+    badge.title = rating === 'all' ? '전체 이용가' : `${rating}세 이용가`;
+    thumb.append(badge);
+  }
   repo.replaceChildren(thumb, label);
 }
 

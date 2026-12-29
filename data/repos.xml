@@ -9,6 +9,7 @@
       내 게임
       <warning>깜빡이는 화면이 나옵니다.</warning>
     </repo>
+  등급 표시는 <repo>에 rating="all", "12", "13", "15", "19" 중 하나를 추가
   & 는 &amp;, < 는 &lt; 로 적어야 합니다.
 -->
 <repos>
@@ -26,10 +27,10 @@
   </section>
 
   <section group="games" id="Heomgyu" title="Heomgyu">
-    <repo href="friendhazard"> 친구하자드
+    <repo href="friendhazard" rating="15"> 친구하자드
     <warning>
       경고: 이 게임에는 폭력적인 내용과 유혈 장면이 포함되어 있습니다.
-      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+      이 게임은 어린이에게 권장하지 않습니다. (15세 이상 이용가)
     </warning>
     </repo>
     <repo href="pigeon">비둘기</repo>
@@ -46,22 +47,22 @@
   </section>
 
   <section group="misc" id="phone" title="Phone">
-    <repo href="Youngmin"> 강민재 학생
+    <repo href="Youngmin" rating="15"> 강민재 학생
     <warning>
       경고: 이 게임에는 욕설이 포함되어 있습니다.
-      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+      이 게임은 어린이에게 권장하지 않습니다. (15세 이상 이용가)
     </warning>
     </repo>
-    <repo href="ganadimin"> 강민재
+    <repo href="ganadimin" rating="15"> 강민재
     <warning>
       경고: 이 게임에는 욕설이 포함되어 있습니다.
-      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+      이 게임은 어린이에게 권장하지 않습니다. (15세 이상 이용가)
     </warning>
     </repo>
-    <repo href="chajuhann"> 차주한
+    <repo href="chajuhann" rating="15"> 차주한
     <warning>
       경고: 이 게임에는 욕설이 포함되어 있습니다.
-      이 게임은 어린이에게 권장하지 않습니다. (13세 이상 이용가)
+      이 게임은 어린이에게 권장하지 않습니다. (15세 이상 이용가)
     </warning>
     </repo>
   </section>

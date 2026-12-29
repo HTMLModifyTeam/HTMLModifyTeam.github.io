@@ -46,6 +46,18 @@
       </xs:element>
     </xs:sequence>
     <xs:attribute name="href" type="nonEmpty" use="required"/>
+    <xs:attribute name="rating">
+      <xs:annotation><xs:documentation>이용 등급</xs:documentation></xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="all"/>
+          <xs:enumeration value="12"/>
+          <xs:enumeration value="13"/>
+          <xs:enumeration value="15"/>
+          <xs:enumeration value="19"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
     <xs:attribute name="status">
       <xs:simpleType>
         <xs:restriction base="xs:string">
