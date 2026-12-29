@@ -47,19 +47,14 @@
   </section>
 
   <section group="misc" id="phone" title="Phone">
-    <repo href="Youngmin" rating="15"> 강민재 학생
+    <repo href="Youngmin" rating="15">강민재 학생
     <warning>
       경고: 이 게임에는 욕설이 포함되어 있습니다.
       이 게임은 어린이에게 권장하지 않습니다. (15세 이상 이용가)
     </warning>
     </repo>
-    <repo href="ganadimin" rating="15"> 강민재
-    <warning>
-      경고: 이 게임에는 욕설이 포함되어 있습니다.
-      이 게임은 어린이에게 권장하지 않습니다. (15세 이상 이용가)
-    </warning>
-    </repo>
-    <repo href="chajuhann" rating="15"> 차주한
+    <repo href="ganadimin" rating="all">강민재</repo>
+    <repo href="chajuhann" rating="15">차주한
     <warning>
       경고: 이 게임에는 욕설이 포함되어 있습니다.
       이 게임은 어린이에게 권장하지 않습니다. (15세 이상 이용가)
