@@ -1,0 +1,7 @@
+{
+  "xml.fileAssociations": [
+    { "pattern": "**/repos.xml", "systemId": ".vscode/schema/repos.xsd" },
+    { "pattern": "**/credits.xml", "systemId": ".vscode/schema/credits.xsd" }
+  ],
+  "editor.tabSize": 2
+}

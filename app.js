@@ -3,8 +3,72 @@ const tabs = [...document.querySelectorAll('.tab')];
 const title = document.querySelector('h1');
 const credits = document.querySelector('.credits');
 const grid = document.querySelector('.grid');
-const repos = [...document.querySelectorAll('.repo')];
-const toggles = [...document.querySelectorAll('.section-toggle')];
+// XML을 읽은 뒤에 채웁니다.
+let repos = [];
+let toggles = [];
+
+// ---------- Load list ----------
+function createToggle(section) {
+  const button = document.createElement('button');
+  button.className = 'section-toggle';
+  button.type = 'button';
+  button.dataset.group = section.getAttribute('group');
+  button.dataset.section = section.id;
+  button.setAttribute('aria-expanded', String(section.getAttribute('open') === 'true'));
+  const line = document.createElement('span');
+  line.setAttribute('aria-hidden', 'true');
+  button.append(line, section.getAttribute('title'));
+  return button;
+}
+
+function createRepo(item, section) {
+  const link = document.createElement('a');
+  link.className = 'repo';
+  link.dataset.group = section.getAttribute('group');
+  link.dataset.section = section.id;
+  const status = item.getAttribute('status');
+  if (status) link.dataset.status = status;
+  link.setAttribute('href', item.getAttribute('href'));
+  link.textContent = item.textContent.trim();
+  return link;
+}
+
+async function loadXml(file) {
+  const response = await fetch(file, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`${file}: ${response.status}`);
+  const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+  if (xml.querySelector('parsererror')) throw new Error(`${file}: XML 문법 오류`);
+  return xml;
+}
+
+async function loadList() {
+  const xml = await loadXml('data/repos.xml');
+  xml.querySelectorAll('section').forEach((section) => {
+    grid.append(createToggle(section));
+    section.querySelectorAll('repo').forEach((item) => grid.append(createRepo(item, section)));
+  });
+  repos = [...grid.querySelectorAll('.repo')];
+  toggles = [...grid.querySelectorAll('.section-toggle')];
+}
+
+async function loadCredits() {
+  const xml = await loadXml('data/credits.xml');
+  const rows = [...xml.querySelectorAll('credit')].map((item) => {
+    const row = document.createElement('div');
+    row.className = 'credit-row';
+    const works = document.createElement('span');
+    works.textContent = item.getAttribute('works');
+    const link = document.createElement('a');
+    link.href = item.getAttribute('href');
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = item.textContent.trim();
+    row.append(works, link);
+    return row;
+  });
+  // 맨 아래 제작 문구보다 위에 넣습니다.
+  credits.prepend(...rows);
+}
 
 // ---------- Thumbnails ----------
 // img/<링크의 마지막 이름>.png (또는 .jpg, .webp)
@@ -75,7 +139,6 @@ const emptySlot = document.createElement('div');
 emptySlot.className = 'empty';
 emptySlot.setAttribute('aria-hidden', 'true');
 emptySlot.textContent = '+';
-grid.append(emptySlot);
 
 // ---------- Tabs & sections ----------
 let currentTab = 'games';
@@ -99,16 +162,31 @@ function setTab(name) {
   render();
 }
 
-toggles.forEach((button) => {
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-    render();
-  });
+// 버튼이 나중에 생기므로 grid에서 클릭을 받습니다.
+grid.addEventListener('click', (event) => {
+  const button = event.target.closest('.section-toggle');
+  if (!button) return;
+  const open = button.getAttribute('aria-expanded') === 'true';
+  button.setAttribute('aria-expanded', String(!open));
+  render();
 });
 
 // ---------- Init ----------
 tabs.forEach((tab) => tab.addEventListener('click', () => setTab(tab.dataset.tab)));
-repos.forEach(addThumbnail);
-randomizeColors();
+
+try {
+  await loadList();
+  repos.forEach(addThumbnail);
+  randomizeColors();
+} catch (error) {
+  console.error(error);
+  grid.append('목록을 불러오지 못했습니다.');
+}
+grid.append(emptySlot);
 setTab(currentTab);
+
+// 크레딧을 못 읽어도 게임 목록은 그대로 동작합니다.
+loadCredits().catch((error) => {
+  console.error(error);
+  credits.prepend('크레딧을 불러오지 못했습니다.');
+});

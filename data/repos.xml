@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  게임 목록
+  <section group="탭 이름" id="섹션 id" title="화면에 보이는 제목" open="true(처음부터 펼침, 생략 가능)">
+    <repo href="링크">이름</repo>   공사 중이면 status="under-construction" 추가
+  </section>
+  & 는 &amp;, < 는 &lt; 로 적어야 합니다.
+-->
+<repos>
+  <section group="games" id="Zounoashi" title="Zounoashi">
+    <repo href="norinori">Happy in 100s</repo>
+    <repo href="Recline">Recline</repo>
+  </section>
+
+  <section group="games" id="Others" title="Others">
+    <repo href="osunayo">Read the Room</repo>
+    <repo href="school-test">School Test</repo>
+    <repo href="google-snake-hacked">Google Snake</repo>
+    <repo href="NOHUMAN" status="under-construction">NO HUMAN ALLOWED</repo>
+    <repo href="Original_Games/this_is_sparta">This is Sparta</repo>
+  </section>
+
+  <section group="games" id="Heomgyu" title="Heomgyu">
+    <repo href="friendhazard">친구하자드</repo>
+    <repo href="pigeon">비둘기</repo>
+    <repo href="trumpet">트럼펫</repo>
+    <repo href="Protest">게관위 앞 시위</repo>
+    <repo href="egotrip">인정욕구</repo>
+    <repo href="self-esteem-meter">에스팀랩</repo>
+  </section>
+
+  <section group="animations" id="oganim" title="Original Animation">
+    <repo href="Original_Games/Animations/BND">BND</repo>
+    <repo href="Original_Games/Animations/BND2">BND2</repo>
+    <repo href="Original_Games/Animations/Factory">Claude's Vibecoded Factory</repo>
+  </section>
+
+  <section group="misc" id="phone" title="Phone">
+    <repo href="Youngmin">강민재 학생</repo>
+    <repo href="ganadimin">강민재</repo>
+    <repo href="chajuhann">차주한</repo>
+  </section>
+
+  <section group="misc" id="other" title="Others" open="true">
+    <repo href="archive">Archive</repo>
+  </section>
+</repos>
