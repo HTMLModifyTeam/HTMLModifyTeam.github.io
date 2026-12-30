@@ -22,7 +22,12 @@
     <repo href="osunayo">Read the Room</repo>
     <repo href="school-test">School Test</repo>
     <repo href="google-snake-hacked">Google Snake</repo>
-    <repo href="NOHUMAN" status="under-construction">NO HUMAN ALLOWED</repo>
+    <repo href="NOHUMAN" status="under-construction">NO HUMAN ALLOWED
+    <warning>
+      이 게임에는 버그가 포함되어 있으며, 현재 개발이 진행 중입니다.
+      버그를 발견하시면 제 GitHub에 상세 내용을 남겨주시기 바랍니다.
+    </warning>
+    </repo>
     <repo href="Original_Games/this_is_sparta">This is Sparta</repo>
   </section>
 
